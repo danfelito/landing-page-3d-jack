@@ -100,9 +100,8 @@ const projects: Project[] = [
     category: 'agro',
     description:
       'Vivero ornamental y tangelo en Útica, Colombia: modelo financiero de 3 escenarios a 60 meses. Aquí solo una muestra; los indicadores completos se comparten con inversionistas.',
-    images: ['/projects/vivero-utica-muestra.webp?v=1'],
+    images: ['/projects/vivero-utica-muestra.webp?v=2'],
     imagePosition: 'top',
-    badge: 'Muestra',
     isNew: true,
   },
   {
@@ -295,9 +294,9 @@ function FadeIn({
 
 function SectionHeading({ eyebrow, title, text, analytics }: { eyebrow: string; title: string; text?: string; analytics: string }) {
   return (
-    <FadeIn className="mx-auto mb-14 max-w-4xl text-center">
+    <FadeIn className="mx-auto mb-14 max-w-6xl text-center">
       <p className="text-xs uppercase tracking-[.32em] text-ice/55">{eyebrow}</p>
-      <h2 data-analytics-section={analytics} className="hero-heading mt-3 text-[clamp(3rem,9vw,8rem)] font-black uppercase leading-[.9]">
+      <h2 data-analytics-section={analytics} className="hero-heading mt-3 text-[clamp(2.6rem,8vw,7.5rem)] font-black uppercase leading-[.9]">
         {title}
       </h2>
       {text && <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ice/65 sm:text-lg">{text}</p>}
@@ -562,7 +561,7 @@ function AboutSection() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <FadeIn>
           <p className="text-xs uppercase tracking-[.32em] text-ice/55">Sobre mí</p>
-          <h2 data-analytics-section="acerca-de" className="hero-heading mt-3 text-[clamp(2.8rem,7vw,6rem)] font-black uppercase leading-[.9]">
+          <h2 data-analytics-section="acerca-de" className="hero-heading mt-3 text-[clamp(2.6rem,6vw,5.2rem)] font-black uppercase leading-[.9]">
             Negocio primero, tecnología después
           </h2>
         </FadeIn>
@@ -676,8 +675,8 @@ function LabSection() {
   return (
     <section id="laboratorio" className="bg-ink px-5 pb-24 md:px-10">
       <SectionHeading
-        eyebrow="Laboratorio"
-        title="En construcción"
+        eyebrow="En construcción"
+        title="Laboratorio"
         analytics="laboratorio"
         text="Herramientas internas y productos en desarrollo. Algunos son privados, pero puedo mostrártelos en una llamada."
       />
