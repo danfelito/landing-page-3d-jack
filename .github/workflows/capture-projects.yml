@@ -2,7 +2,7 @@ name: Capture project screenshots
 
 on:
   push:
-    branches: [capture-new-projects, navidad-2026]
+    branches: [capture-new-projects, navidad-2026, nitidez-capturas]
     paths:
       - .github/workflows/capture-projects.yml
 
@@ -35,17 +35,17 @@ jobs:
           import fs from 'node:fs/promises';
 
           const projects = [
-            { name: 'san-ecol', url: 'https://san-ecol.sanecolveracruz.workers.dev/', wait: 9000 },
-            { name: 'valoraia', url: 'https://valoraia.circulointernacionalveracruz.org/', wait: 9000 },
-            { name: 'circulo-internacional', url: 'https://circulointernacionalveracruz.org/', wait: 9000 },
-            { name: 'harbest', url: 'https://harbestlanding.danfelavicas.workers.dev/#inicio', wait: 9000 },
+            { name: 'new-holland', url: 'https://spessotonewholland.space-z.ai/', wait: 18000 },
+            { name: 'valupro', url: 'https://j1nke5shgru1.deploy.space.z.ai/', wait: 18000 },
+            { name: 'circulo-inmobiliario', url: 'https://circulo-inmobiliario.onrender.com/', wait: 45000 },
+            { name: 'firma-principal', url: 'https://firma-de-comisiones-1.onrender.com/', wait: 45000 },
           ];
 
           await fs.mkdir('captured-projects', { recursive: true });
           const browser = await chromium.launch({ headless: true });
           const context = await browser.newContext({
             viewport: { width: 1440, height: 900 },
-            deviceScaleFactor: 1,
+            deviceScaleFactor: 1.5,
             locale: 'es-MX',
             colorScheme: 'dark',
           });
@@ -53,6 +53,7 @@ jobs:
           for (const project of projects) {
             const page = await context.newPage();
             page.setDefaultTimeout(120000);
+            try {
             await page.goto(project.url, { waitUntil: 'domcontentloaded', timeout: 120000 });
             await page.waitForTimeout(project.wait);
             await page.evaluate(() => window.scrollTo(0, 0));
@@ -60,8 +61,11 @@ jobs:
             const png = `captured-projects/${project.name}.png`;
             const webp = `captured-projects/${project.name}.webp`;
             await page.screenshot({ path: png, fullPage: false });
-            await sharp(png).webp({ quality: 88 }).toFile(webp);
+            await sharp(png).resize(1440, 900).webp({ quality: 90 }).toFile(webp);
             console.log(`${project.name}: ${await page.title()} -> ${page.url()}`);
+            } catch (error) {
+              console.log(`${project.name}: FALLÓ ${error.message.split('\n')[0]}`);
+            }
             await page.close();
           }
 
@@ -72,11 +76,11 @@ jobs:
       - name: Commit verified screenshots
         run: |
           mkdir -p public/projects
-          for name in san-ecol valoraia circulo-internacional harbest; do
-            cp "captured-projects/$name.webp" "public/projects/$name.webp"
+          for name in new-holland valupro circulo-inmobiliario firma-principal; do
+            if [ -f "captured-projects/$name.webp" ]; then cp "captured-projects/$name.webp" "public/projects/$name.webp"; fi
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/projects/san-ecol.webp public/projects/valoraia.webp public/projects/circulo-internacional.webp public/projects/harbest.webp
-          git commit -m "Capturas reales: San & Ecol, ValoraIA, Círculo Internacional y HarBest"
+          git add public/projects/
+          git commit -m "Capturas nítidas: New Holland, ValuPro, Círculo Inmobiliario y Firma de Comisiones"
           git push origin HEAD:${GITHUB_REF_NAME}
