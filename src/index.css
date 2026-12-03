@@ -57,3 +57,114 @@ img { display: block; }
 .project-visual img {
   backface-visibility: hidden;
 }
+
+/* ===== Modernización dic-2026 ===== */
+.glass {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #b600a8, #2dd3ff);
+  box-shadow: 0 0 14px rgba(45, 211, 255, .7);
+}
+
+.glow-button {
+  background: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
+  border: 1px solid rgba(255, 255, 255, .35);
+  box-shadow: 0 10px 34px rgba(182, 0, 168, .35);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 55%, #000 20%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 20%, transparent 72%);
+  pointer-events: none;
+}
+
+.is-christmas .hero-aura {
+  background:
+    radial-gradient(circle at 42% 44%, rgba(220, 20, 60, .2), transparent 36%),
+    radial-gradient(circle at 60% 46%, rgba(45, 211, 255, .16), transparent 34%),
+    radial-gradient(circle at 50% 80%, rgba(46, 160, 90, .12), transparent 40%);
+}
+
+.snow { position: absolute; inset: 0; z-index: 12; pointer-events: none; overflow: hidden; }
+.snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 999px;
+  background: #fff;
+  filter: blur(.4px);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes snowfall {
+  to { transform: translate3d(var(--drift, 0), 110vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
+
+.new-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #0c0c0c;
+  background: linear-gradient(90deg, #2fbf8f, #9be15d);
+}
+
+.project-card {
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, .3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(182, 0, 168, .15);
+}
+
+.service-card {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 12px 32px rgba(12, 12, 12, .06);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(12, 12, 12, .12); }
+
+.lab-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015));
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.package-card {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+.package-card.featured {
+  background: linear-gradient(170deg, rgba(182, 0, 168, .16), rgba(45, 211, 255, .06) 60%, rgba(255, 255, 255, .03));
+  border-color: rgba(182, 0, 168, .45);
+  box-shadow: 0 24px 70px rgba(182, 0, 168, .18);
+}
+
+.contact-glow {
+  position: absolute;
+  inset: 20% 20% -20%;
+  background: radial-gradient(circle at 50% 50%, rgba(182, 0, 168, .2), transparent 55%);
+  filter: blur(40px);
+  pointer-events: none;
+}

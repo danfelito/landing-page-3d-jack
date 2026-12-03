@@ -2,7 +2,7 @@ name: Capture project screenshots
 
 on:
   push:
-    branches: [capture-new-projects]
+    branches: [capture-new-projects, navidad-2026]
     paths:
       - .github/workflows/capture-projects.yml
 
@@ -35,9 +35,10 @@ jobs:
           import fs from 'node:fs/promises';
 
           const projects = [
-            { name: 'aloia', url: 'https://aloia.space-z.ai/', wait: 18000 },
-            { name: 'transcripcion-pdf', url: 'https://chat.z.ai/space/r115468vw860-art', wait: 18000 },
-            { name: 'harbest', url: 'https://harbestlanding.danfelavicas.workers.dev/#inicio', wait: 12000 },
+            { name: 'san-ecol', url: 'https://san-ecol.sanecolveracruz.workers.dev/', wait: 9000 },
+            { name: 'valoraia', url: 'https://valoraia.circulointernacionalveracruz.org/', wait: 9000 },
+            { name: 'circulo-internacional', url: 'https://circulointernacionalveracruz.org/', wait: 9000 },
+            { name: 'harbest', url: 'https://harbestlanding.danfelavicas.workers.dev/#inicio', wait: 9000 },
           ];
 
           await fs.mkdir('captured-projects', { recursive: true });
@@ -71,11 +72,11 @@ jobs:
       - name: Commit verified screenshots
         run: |
           mkdir -p public/projects
-          cp captured-projects/aloia.webp public/projects/aloia.webp
-          cp captured-projects/transcripcion-pdf.webp public/projects/transcripcion-pdf.webp
-          cp captured-projects/harbest.webp public/projects/harbest.webp
+          for name in san-ecol valoraia circulo-internacional harbest; do
+            cp "captured-projects/$name.webp" "public/projects/$name.webp"
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/projects/aloia.webp public/projects/transcripcion-pdf.webp public/projects/harbest.webp
-          git commit -m "Add verified screenshots for Aloia, Transcripción a PDF and Harbest"
-          git push origin HEAD:capture-new-projects
+          git add public/projects/san-ecol.webp public/projects/valoraia.webp public/projects/circulo-internacional.webp public/projects/harbest.webp
+          git commit -m "Capturas reales: San & Ecol, ValoraIA, Círculo Internacional y HarBest"
+          git push origin HEAD:${GITHUB_REF_NAME}
