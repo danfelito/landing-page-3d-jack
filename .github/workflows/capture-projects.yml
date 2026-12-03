@@ -53,6 +53,7 @@ jobs:
           for (const project of projects) {
             const page = await context.newPage();
             page.setDefaultTimeout(120000);
+            try {
             await page.goto(project.url, { waitUntil: 'domcontentloaded', timeout: 120000 });
             await page.waitForTimeout(project.wait);
             await page.evaluate(() => window.scrollTo(0, 0));
@@ -62,6 +63,9 @@ jobs:
             await page.screenshot({ path: png, fullPage: false });
             await sharp(png).resize(1440, 900).webp({ quality: 90 }).toFile(webp);
             console.log(`${project.name}: ${await page.title()} -> ${page.url()}`);
+            } catch (error) {
+              console.log(`${project.name}: FALLÓ ${error.message.split('\n')[0]}`);
+            }
             await page.close();
           }
 
@@ -73,10 +77,10 @@ jobs:
         run: |
           mkdir -p public/projects
           for name in new-holland valupro circulo-inmobiliario firma-principal; do
-            cp "captured-projects/$name.webp" "public/projects/$name.webp"
+            if [ -f "captured-projects/$name.webp" ]; then cp "captured-projects/$name.webp" "public/projects/$name.webp"; fi
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/projects/new-holland.webp public/projects/valupro.webp public/projects/circulo-inmobiliario.webp public/projects/firma-principal.webp
+          git add public/projects/
           git commit -m "Capturas nítidas: New Holland, ValuPro, Círculo Inmobiliario y Firma de Comisiones"
           git push origin HEAD:${GITHUB_REF_NAME}
