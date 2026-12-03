@@ -544,7 +544,7 @@ function PublishedProjectsCarousel() {
         eyebrow="Muestras reales publicadas"
         title="En línea"
         analytics="en-linea"
-        text="Capturas reales de cada proyecto. Toca cualquiera para abrirlo."
+        text="Capturas reales de cada proyecto. Los que tienen flecha se abren en una pestaña nueva."
       />
       <div className="flex gap-4 pl-4 sm:gap-5" style={{ transform: `translate3d(${-260 + offset}px,0,0)`, willChange: 'transform' }}>
         {repeated.map((project, index) => (
