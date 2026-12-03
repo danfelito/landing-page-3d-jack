@@ -152,7 +152,7 @@ const projects: Project[] = [
     platform: 'Render',
     category: 'inmobiliario',
     description: 'Flujo digital para revisar, completar y firmar acuerdos de comisión.',
-    images: ['/projects/firma-principal.webp?v=6', '/projects/firma-alt.webp?v=6'],
+    images: ['/projects/firma-principal.webp?v=7', '/projects/firma-alt.webp?v=6'],
   },
   {
     slug: 'circulo-inmobiliario',
@@ -161,7 +161,7 @@ const projects: Project[] = [
     platform: 'Render',
     category: 'inmobiliario',
     description: 'Asesoría inmobiliaria guiada para compra y renta de propiedades.',
-    images: ['/projects/circulo-inmobiliario.webp?v=6'],
+    images: ['/projects/circulo-inmobiliario.webp?v=7'],
   },
   {
     slug: 'circulo-bienes-raices',
@@ -176,7 +176,6 @@ const projects: Project[] = [
   {
     slug: 'valupro',
     title: 'ValuPro',
-    url: 'https://j1nke5shgru1.deploy.space.z.ai/',
     platform: 'Z.AI',
     category: 'inmobiliario',
     description: 'Cotizador profesional de avalúos con seguimiento de clientes y folios.',
@@ -189,7 +188,7 @@ const projects: Project[] = [
     platform: 'Z.AI',
     category: 'empresas',
     description: 'Catálogo digital de calzado de seguridad para la industria mexicana.',
-    images: ['/projects/new-holland.webp?v=6'],
+    images: ['/projects/new-holland.webp?v=7'],
   },
   {
     slug: 'deantro',
