@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://landing-page-3d-daniel.onrender.com/sitemap.xml
