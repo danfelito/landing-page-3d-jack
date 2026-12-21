@@ -56,7 +56,7 @@ footer b{color:#f3eee3}
   <div class="wrap hero">
     <div class="stage">
       <p class="hint">Gira el platillo con el dedo. Pellizca para acercar.</p>
-      <model-viewer id="mv" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1.2" exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" alt="Platillo en 3D">
+      <model-viewer id="mv" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" interaction-prompt="none" field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" shadow-intensity="1.2" exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" alt="Platillo en 3D">
         <button slot="ar-button" class="arbtn">Ver en mi mesa</button>
       </model-viewer>
     </div>
@@ -94,10 +94,10 @@ footer b{color:#f3eee3}
 <script>
 {
   const dishes = [
-    {id:'aceitunas', n:'Botana de aceitunas', p:'$95', d:'Aceitunas verdes marinadas con aceite de oliva y hierbas, servidas en plato de vidrio para compartir.', f:'modelos/aceitunas.glb'},
-    {id:'pescado', n:'Escoge tu pescado', p:'$320 el kilo', d:'Pescado del día, entero. El cliente lo ve a tamaño real antes de pedirlo a la veracruzana, al mojo de ajo o frito.', f:'modelos/pescado.glb'},
-    {id:'aguacate', n:'Guacamole de la casa', p:'$110', d:'Aguacate Hass machacado al momento con cebolla, chile serrano, cilantro y limón. Con totopos.', f:'modelos/aguacate.glb'},
-    {id:'cafe', n:'Café de olla', p:'$45', d:'Café de olla con canela y piloncillo, en taza de cerámica.', f:'modelos/cafe.glb'}
+    {id:'aceitunas', n:'Botana de aceitunas', p:'$95', d:'Aceitunas verdes marinadas con aceite de oliva y hierbas, servidas en plato de vidrio para compartir.', az:'0deg', f:'modelos/aceitunas.glb'},
+    {id:'pescado', n:'Escoge tu pescado', p:'$320 el kilo', d:'Pescado del día, entero. El cliente lo ve a tamaño real antes de pedirlo a la veracruzana, al mojo de ajo o frito.', az:'90deg', f:'modelos/pescado.glb'},
+    {id:'aguacate', n:'Guacamole de la casa', p:'$110', d:'Con aguacate Hass como este, machacado al momento con cebolla, chile serrano, cilantro y limón. Con totopos.', az:'0deg', f:'modelos/aguacate.glb'},
+    {id:'cafe', n:'Café de olla', p:'$45', d:'Café de olla con canela y piloncillo, en taza de cerámica.', az:'0deg', f:'modelos/cafe.glb'}
   ];
   const mv = document.getElementById('mv');
   const list = document.getElementById('list');
@@ -112,12 +112,30 @@ footer b{color:#f3eee3}
     list.querySelectorAll('.dish').forEach((b,j)=>b.setAttribute('aria-pressed', String(i===j)));
     try { history.replaceState(null,'','#'+x.id); } catch(e) {}
   };
-  list.addEventListener('click', e => { const b = e.target.closest('.dish'); if (b) show(+b.dataset.i); });
+  list.addEventListener('click', e => { const b = e.target.closest('.dish'); if (b) { cur = +b.dataset.i; show(cur); } });
   const start = Math.max(0, dishes.findIndex(x => '#'+x.id === location.hash));
+  let cur = start;
   show(start);
+  // Encuadre igual para todos: el platillo completo cabe en el recuadro
+  // aunque gire, y todos se ven del mismo tamaño en pantalla.
+  const frame = () => {
+    if (!mv.loaded) return;
+    const d = mv.getDimensions(), c = mv.getBoundingBoxCenter();
+    const r = 0.5 * Math.hypot(d.x, d.y, d.z);
+    const vf = 30 * Math.PI / 180, asp = mv.clientWidth / Math.max(1, mv.clientHeight);
+    const hf = 2 * Math.atan(Math.tan(vf / 2) * asp);
+    const dist = r / Math.sin(Math.min(vf, hf) / 2) * 1.3;
+    mv.cameraTarget = `${c.x}m ${c.y}m ${c.z}m`;
+    mv.minCameraOrbit = `auto 20deg ${dist * 0.55}m`;
+    mv.maxCameraOrbit = `auto 95deg ${dist * 1.2}m`;
+    mv.cameraOrbit = `${dishes[cur].az} 72deg ${dist}m`;
+    mv.jumpCameraToGoal();
+  };
   mv.addEventListener('load', () => {
     document.getElementById('noar').hidden = !!mv.canActivateAR;
+    frame();
   });
+  new ResizeObserver(frame).observe(mv);
 }
 </script>
 </body>
