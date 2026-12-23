@@ -4,89 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menú en 3D para restaurantes</title>
-<meta name="claude:search" content="Demo de un menú de restaurante en 3D y realidad aumentada. Cada platillo se puede girar con el dedo y poner sobre la mesa con la cámara del celular. Fondo verde oscuro con tarjetas de platillos, precio y un botón para verlo en la mesa. Parecido a un menú digital con código QR.">
+<meta name="claude:search" content="Demo de la carta de un restaurante fino de Veracruz con fotos realistas de cada platillo y su paisaje, y un visor 3D para girar el platillo y ponerlo en la mesa con la cámara del celular. Fondo carbón con detalles dorados, tipografía elegante. Parecido a un menú digital con código QR y realidad aumentada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#10241d);--ink:light-dark(#14231d,#f3eee3);--soft:light-dark(#4b5a53,#b9c6bf);--card:light-dark(#ffffff,#183329);--line:light-dark(#e3dccd,#2a4a3d);--acc:#e2552d;--deep:#10241d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#111110;--ink:#f4efe6;--soft:#b8b1a5;--card:#1b1a18;--line:#2e2c28;--gold:#d8b46a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-header{background:var(--deep);color:#f3eee3}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
-.brand{font-family:Fraunces,serif;font-size:22px}
-.tag{font-size:13px;color:#b9c6bf}
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:10px 0 34px;align-items:center}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;background:radial-gradient(circle at 50% 60%,#2b5141,#10241d 70%);border-radius:22px;height:min(58vh,520px);min-height:320px;overflow:hidden}
-model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-color:var(--acc)}
-.arbtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--acc);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:600 16px Outfit,sans-serif;min-height:48px;cursor:pointer;box-shadow:0 6px 18px #0006;white-space:nowrap}
-.arbtn:focus-visible,.dish:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
-.hint{position:absolute;top:12px;left:14px;right:14px;font-size:13px;color:#d7e2dc;text-align:center}
-.info h1{font-size:clamp(32px,5vw,50px);color:#f3eee3}
-.info p{color:#cdd8d2;max-width:60ch}
-.price{display:inline-block;margin:6px 0 10px;font:700 26px Fraunces,serif;color:#ffd36b}
-.noar{font-size:13px;color:#b9c6bf;margin-top:8px}
-.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;padding:26px 0}
-.dish{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:64px;cursor:pointer;font:inherit}
-.dish[aria-pressed=true]{border-color:var(--acc)}
-.dot{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:700 18px Fraunces,serif}
-.dish b{display:block}.dish span{color:var(--soft);font-size:14px}
-.sample{font-size:13px;color:var(--soft);margin:0 0 6px}
-section.how{padding:30px 0 40px;border-top:1px solid var(--line)}
-.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{font-family:"Cormorant Garamond",serif;font-size:28px;letter-spacing:.02em}
+.brand small{display:block;font:300 13px Outfit,sans-serif;color:var(--soft);letter-spacing:0}
+.tag{font-size:13px;color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;padding:26px 0 30px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:20px}}
+.stage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-height:74vh;width:100%;margin:0 auto;background:#000}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s,transform .4s}
+.stage.is3d>img{filter:blur(14px) brightness(.55);transform:scale(1.08)}
+model-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .4s;--poster-color:transparent;--progress-bar-color:var(--gold)}
+.stage.is3d model-viewer{opacity:1;pointer-events:auto}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:16px;background:linear-gradient(transparent,#000a)}
+.btn{border:1px solid var(--gold);background:#111110cc;color:var(--ink);border-radius:999px;padding:12px 20px;min-height:46px;font:400 15px Outfit,sans-serif;cursor:pointer}
+.btn.main{background:var(--gold);color:#16130d;font-weight:600}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn:focus-visible,.dish:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note3d{position:absolute;top:12px;left:12px;right:12px;text-align:center;font-size:13px;color:#e9e2d6;opacity:0;transition:opacity .4s}
+.stage.is3d .note3d{opacity:1}
+.info .kind{color:var(--gold);font-size:14px}
+.info h1{font-size:clamp(36px,5.4vw,54px);margin:4px 0 8px}
+.price{font:700 30px "Cormorant Garamond",serif;color:var(--gold)}
+.info p{color:var(--soft);max-width:58ch;font-size:17px}
+.place{font-size:14px;color:var(--ink);border-left:2px solid var(--gold);padding-left:10px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;padding:8px 0 30px}
+.dish{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;font:inherit}
+.dish img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+.dish[aria-pressed=true]{border-color:var(--gold)}
+.dish b{display:block;font:700 21px "Cormorant Garamond",serif}
+.dish span{color:var(--soft);font-size:14px}
+.sample{font-size:13px;color:var(--soft);margin:0 0 10px}
+section.how{padding:34px 0 44px;border-top:1px solid var(--line)}
+.how h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-.step{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
-.step h3{font-size:22px;margin:6px 0}
-.step em{font-style:normal;color:var(--acc);font-weight:600}
+.step{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.step em{font-style:normal;color:var(--gold);font-weight:600}
+.step h3{font-size:24px;margin:6px 0}
 .step p{margin:0;color:var(--soft)}
-footer{background:var(--deep);color:#b9c6bf;font-size:13px;padding:20px 0 28px}
-footer b{color:#f3eee3}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:13px;padding:20px 0 30px}
+footer b{color:var(--ink);font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap top">
-    <div class="brand">La Palapa del Puerto</div>
-    <div class="tag">Restaurante de muestra · Menú en 3D</div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">Casa Malecón<small>Cocina veracruzana de autor · restaurante de muestra</small></div>
+    <div class="tag">Carta en 3D y realidad aumentada</div>
   </div>
-  <div class="wrap hero">
-    <div class="stage">
-      <p class="hint">Gira el platillo con el dedo. Pellizca para acercar.</p>
+
+  <div class="hero">
+    <div class="stage" id="stage">
+      <img id="photo" alt="">
+      <p class="note3d" id="note3d">Gira el platillo con el dedo.</p>
       <model-viewer id="mv" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" interaction-prompt="none" field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" shadow-intensity="1.2" exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" alt="Platillo en 3D">
-        <button slot="ar-button" class="arbtn">Ver en mi mesa</button>
+        <button slot="ar-button" hidden></button>
       </model-viewer>
+      <div class="bar">
+        <button class="btn" id="b3d">Ver en 3D</button>
+        <button class="btn main" id="bar" hidden>Ver en mi mesa</button>
+      </div>
     </div>
     <div class="info">
-      <h1 id="name">Cargando menú…</h1>
+      <div class="kind" id="kind"></div>
+      <h1 id="name">Cargando la carta…</h1>
       <div class="price" id="price"></div>
       <p id="desc"></p>
-      <p class="noar" id="noar" hidden>En esta pantalla no se puede abrir la cámara. Abre la página desde tu celular (Android o iPhone) para poner el platillo en tu mesa.</p>
+      <p class="place" id="place"></p>
     </div>
   </div>
-</header>
 
-<main class="wrap">
   <div class="list" id="list"></div>
-  <p class="sample">Platillos y precios de muestra, hechos con modelos 3D de prueba. En tu restaurante usamos fotos de tus propios platillos.</p>
+  <p class="sample">Restaurante, platillos y precios de muestra. Las fotos son ilustraciones; en tu restaurante usamos tus platillos reales. El modelo 3D del café es de prueba; los modelos de los demás platillos están en preparación.</p>
 
   <section class="how">
-    <h2>Así queda en tu restaurante</h2>
+    <h2>Así se vería la carta de tu restaurante</h2>
     <div class="steps">
-      <div class="step"><em>Paso 1</em><h3>Tomamos fotos de tus platillos</h3><p>Fotos de cada platillo desde varios lados, con tu celular o con nosotros en tu local.</p></div>
-      <div class="step"><em>Paso 2</em><h3>Los convertimos en 3D</h3><p>Cada platillo queda como un modelo 3D de tamaño real, listo para tu carta y tu web.</p></div>
+      <div class="step"><em>Paso 1</em><h3>Fotos de tus platillos</h3><p>Fotografiamos cada platillo emplatado, con la vista y el ambiente de tu restaurante.</p></div>
+      <div class="step"><em>Paso 2</em><h3>Cada platillo en 3D</h3><p>Lo convertimos en un modelo 3D de tamaño real, listo para tu carta y tu web.</p></div>
       <div class="step"><em>Paso 3</em><h3>QR en cada mesa</h3><p>El cliente escanea, ve el platillo servido en su mesa con la cámara y pide con más confianza. Sin instalar apps.</p></div>
     </div>
   </section>
-</main>
+</div>
 
 <footer>
   <div class="wrap">
-    <p><b>Demo de Ávila Soluciones Digitales.</b> Menús en 3D y realidad aumentada, páginas web y CRM para restaurantes.</p>
-    <p>Modelos de prueba: aguacate y pescado (Microsoft, CC0), taza (Poly Haven y Eric Chadwick, CC0), plato con aceitunas (Eric Chadwick, Wayfair, CC BY 4.0), de la colección de muestras glTF de Khronos.</p>
+    <p><b>Demo de Ávila Soluciones Digitales.</b> Cartas en 3D y realidad aumentada, páginas web y CRM para restaurantes.</p>
+    <p>Modelo 3D de prueba de la taza: Poly Haven y Eric Chadwick (CC0), de la colección de muestras glTF de Khronos.</p>
   </div>
 </footer>
 
@@ -94,48 +107,58 @@ footer b{color:#f3eee3}
 <script>
 {
   const dishes = [
-    {id:'aceitunas', n:'Botana de aceitunas', p:'$95', d:'Aceitunas verdes marinadas con aceite de oliva y hierbas, servidas en plato de vidrio para compartir.', az:'0deg', f:'modelos/aceitunas.glb'},
-    {id:'pescado', n:'Escoge tu pescado', p:'$320 el kilo', d:'Pescado del día, entero. El cliente lo ve a tamaño real antes de pedirlo a la veracruzana, al mojo de ajo o frito.', az:'90deg', f:'modelos/pescado.glb'},
-    {id:'aguacate', n:'Guacamole de la casa', p:'$110', d:'Con aguacate Hass como este, machacado al momento con cebolla, chile serrano, cilantro y limón. Con totopos.', az:'0deg', f:'modelos/aguacate.glb'},
-    {id:'cafe', n:'Café de olla', p:'$45', d:'Café de olla con canela y piloncillo, en taza de cerámica.', az:'0deg', f:'modelos/cafe.glb'}
+    {id:'huachinango', k:'Del mar', n:'Huachinango a la veracruzana', p:'$420', img:'fotos/huachinango.jpg', place:'Terraza frente al mar, con el faro al fondo.', d:'Huachinango entero en salsa de jitomate con aceitunas, alcaparras, chiles güeros y laurel. Para compartir.', f:''},
+    {id:'ceviche', k:'Entradas', n:'Ceviche de la casa', p:'$265', img:'fotos/ceviche.jpg', place:'Servido en copa, en la terraza de la playa.', d:'Pescado blanco y camarón curados en limón, aguacate, cebolla morada, cilantro y chile. Con chips de plátano macho.', f:''},
+    {id:'cafe', k:'Café', n:'Café de olla', p:'$75', img:'fotos/cafe.jpg', place:'Café de altura de Coatepec, con vista a los cafetales.', d:'Café de olla con canela y piloncillo, servido en jarrito de barro.', f:'modelos/cafe.glb', az:'0deg'},
+    {id:'postre', k:'Postres', n:'Flan de vainilla de Papantla', p:'$145', img:'fotos/postre.jpg', place:'De noche, con el malecón iluminado y luz de velas.', d:'Flan cremoso con caramelo, frutos rojos, menta y un toque de oro comestible.', f:''}
   ];
-  const mv = document.getElementById('mv');
-  const list = document.getElementById('list');
-  list.innerHTML = dishes.map((x,i)=>`<button class="dish" data-i="${i}" aria-pressed="false"><span class="dot">${i+1}</span><span><b>${x.n}</b><span>${x.p}</span></span></button>`).join('');
+  const $ = id => document.getElementById(id);
+  const mv = $('mv'), stage = $('stage'), list = $('list'), b3d = $('b3d'), bar = $('bar');
+  list.innerHTML = dishes.map((x,i)=>`<button class="dish" data-i="${i}" aria-pressed="false"><img src="${x.img}" alt=""><span><b>${x.n}</b><span>${x.p} · ${x.k}</span></span></button>`).join('');
+  let cur = 0, on3d = false;
+  const set3d = v => {
+    on3d = v && !!dishes[cur].f;
+    stage.classList.toggle('is3d', on3d);
+    b3d.textContent = on3d ? 'Ver foto' : (dishes[cur].f ? 'Ver en 3D' : '3D en preparación');
+    b3d.disabled = !dishes[cur].f;
+    bar.hidden = !(on3d && mv.canActivateAR);
+  };
   const show = i => {
+    cur = i;
     const x = dishes[i];
-    mv.src = x.f;
-    mv.alt = x.n + ' en 3D';
-    document.getElementById('name').textContent = x.n;
-    document.getElementById('price').textContent = x.p;
-    document.getElementById('desc').textContent = x.d;
+    $('photo').src = x.img;
+    $('photo').alt = x.n + ', ' + x.place;
+    $('kind').textContent = x.k;
+    $('name').textContent = x.n;
+    $('price').textContent = x.p;
+    $('desc').textContent = x.d;
+    $('place').textContent = x.place;
+    if (x.f) { mv.src = x.f; mv.alt = x.n + ' en 3D'; }
     list.querySelectorAll('.dish').forEach((b,j)=>b.setAttribute('aria-pressed', String(i===j)));
+    set3d(false);
     try { history.replaceState(null,'','#'+x.id); } catch(e) {}
   };
-  list.addEventListener('click', e => { const b = e.target.closest('.dish'); if (b) { cur = +b.dataset.i; show(cur); } });
-  const start = Math.max(0, dishes.findIndex(x => '#'+x.id === location.hash));
-  let cur = start;
-  show(start);
-  // Encuadre igual para todos: el platillo completo cabe en el recuadro
-  // aunque gire, y todos se ven del mismo tamaño en pantalla.
+  list.addEventListener('click', e => { const b = e.target.closest('.dish'); if (b) show(+b.dataset.i); });
+  b3d.addEventListener('click', () => set3d(!on3d));
+  bar.addEventListener('click', () => { try { mv.activateAR(); } catch(e) {} });
+  // Encuadre igual para todos: el platillo completo cabe en el recuadro aunque gire.
   const frame = () => {
     if (!mv.loaded) return;
     const d = mv.getDimensions(), c = mv.getBoundingBoxCenter();
     const r = 0.5 * Math.hypot(d.x, d.y, d.z);
     const vf = 30 * Math.PI / 180, asp = mv.clientWidth / Math.max(1, mv.clientHeight);
     const hf = 2 * Math.atan(Math.tan(vf / 2) * asp);
-    const dist = r / Math.sin(Math.min(vf, hf) / 2) * 1.3;
+    const dist = r / Math.sin(Math.min(vf, hf) / 2) * 1.4;
     mv.cameraTarget = `${c.x}m ${c.y}m ${c.z}m`;
     mv.minCameraOrbit = `auto 20deg ${dist * 0.55}m`;
     mv.maxCameraOrbit = `auto 95deg ${dist * 1.2}m`;
-    mv.cameraOrbit = `${dishes[cur].az} 72deg ${dist}m`;
+    mv.cameraOrbit = `${dishes[cur].az || '0deg'} 72deg ${dist}m`;
     mv.jumpCameraToGoal();
   };
-  mv.addEventListener('load', () => {
-    document.getElementById('noar').hidden = !!mv.canActivateAR;
-    frame();
-  });
+  mv.addEventListener('load', () => { frame(); set3d(on3d); });
   new ResizeObserver(frame).observe(mv);
+  const start = Math.max(0, dishes.findIndex(x => '#'+x.id === location.hash));
+  show(start);
 }
 </script>
 </body>
