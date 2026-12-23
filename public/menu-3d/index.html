@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Malecón · Carta en 3D y realidad aumentada</title>
+<meta name="description" content="Demo de carta de restaurante con fotos de cada platillo y modelos 3D que se ven servidos en tu mesa con la cámara del celular. Hecho por Ávila Soluciones Digitales.">
+<meta property="og:title" content="Carta en 3D y realidad aumentada">
+<meta property="og:description" content="Escanea el QR y mira el platillo servido en tu mesa, antes de pedirlo.">
+<meta property="og:image" content="https://landing-page-3d-daniel.onrender.com/menu-3d/fotos/cafe.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e0d;--ink:#f4efe6;--soft:#b9b2a6;--card:#1a1917;--line:#2f2c28;--gold:#d8b46a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+a{color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:#0f0e0dee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:26px}
+.brand small{font:300 12px Outfit,sans-serif;color:var(--soft);margin-left:8px}
+nav a.lk{color:var(--soft);text-decoration:none;font-size:14px;margin-left:16px}
+nav a.lk:hover{color:var(--ink)}
+.intro{padding:34px 0 10px}
+.intro h1{font-size:clamp(36px,5.6vw,60px);max-width:16ch}
+.intro p{color:var(--soft);max-width:62ch;font-size:18px;margin:12px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;padding:26px 0 30px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:22px}}
+.stage{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:78vh;width:100%;background:#000;box-shadow:0 30px 60px #0008}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s,transform .5s}
+.stage.is3d>img{filter:blur(16px) brightness(.5);transform:scale(1.1)}
+model-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .5s;--poster-color:transparent;--progress-bar-color:var(--gold);background:transparent}
+.stage.is3d model-viewer{opacity:1;pointer-events:auto}
+.hint{position:absolute;top:14px;left:14px;right:14px;text-align:center;font-size:13px;color:#eee6d8;opacity:0;transition:opacity .5s;pointer-events:none}
+.stage.is3d .hint{opacity:1}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:18px;background:linear-gradient(transparent,#000c)}
+.btn{border:1px solid var(--gold);background:#0f0e0dcc;color:var(--ink);border-radius:999px;padding:12px 22px;min-height:48px;font:400 15px Outfit,sans-serif;cursor:pointer}
+.btn.main{background:var(--gold);color:#17130b;font-weight:600}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn:focus-visible,.dish:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.kind{color:var(--gold);font-size:14px}
+.info h2{font-size:clamp(36px,5vw,54px);margin:4px 0 8px}
+.price{font:700 30px "Cormorant Garamond",serif;color:var(--gold)}
+.info p{color:var(--soft);font-size:17px;max-width:56ch}
+.place{font-size:14px;color:var(--ink);border-left:2px solid var(--gold);padding-left:10px}
+.qrbox{display:flex;gap:16px;align-items:center;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.qrbox img{width:132px;height:132px;background:#fff;border-radius:10px;padding:6px;flex:none}
+.qrbox b{display:block;font:700 22px "Cormorant Garamond",serif}
+.qrbox span{color:var(--soft);font-size:14px}
+.mobile-only{display:none}
+@media(hover:none) and (pointer:coarse){.qrbox{display:none}.mobile-only{display:block}}
+.tip{font-size:14px;color:var(--soft);margin-top:14px}
+h3.sec{font-size:clamp(30px,4vw,42px);margin:0 0 18px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;padding:6px 0 34px}
+.dish{position:relative;display:block;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;font:inherit;padding:0}
+.dish img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.dish div{padding:12px 14px}
+.dish b{display:block;font:700 22px "Cormorant Garamond",serif}
+.dish span{color:var(--soft);font-size:14px}
+.dish em{position:absolute;top:10px;left:10px;font-style:normal;font-size:12px;background:#0f0e0dcc;border:1px solid var(--gold);color:var(--ink);padding:3px 9px;border-radius:999px}
+.dish[aria-pressed=true]{border-color:var(--gold)}
+section{padding:38px 0;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.step{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.step em{font-style:normal;color:var(--gold);font-weight:600}
+.step h4{font:700 24px "Cormorant Garamond",serif;margin:6px 0}
+.step p{margin:0;color:var(--soft)}
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.card{background:#fff;color:#141210;border-radius:18px;padding:18px;text-align:center}
+.card img{width:100%;max-width:180px}
+.card b{display:block;font:700 22px "Cormorant Garamond",serif}
+.card span{font-size:13px;color:#555}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:13px;padding:22px 0 34px}
+footer b{color:var(--ink);font-weight:600}
+@media print{nav,.intro,.hero,.list,#como,footer,h3.lst{display:none}body{background:#fff}section{border:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="brand">Casa Malecón<small>restaurante de muestra</small></div>
+  <div><a class="lk" href="#carta">Carta</a><a class="lk" href="#qr">QR para mesas</a><a class="lk" href="/">Ávila Soluciones Digitales</a></div>
+</div></nav>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>Mira tu platillo servido en tu mesa antes de pedirlo</h1>
+    <p>Escanea el QR, gira el platillo con el dedo y ponlo sobre la mesa con la cámara de tu celular. Sin instalar nada.</p>
+  </div>
+
+  <div class="hero" id="carta">
+    <div class="stage" id="stage">
+      <img id="photo" alt="">
+      <p class="hint">Gira el platillo con el dedo · pellizca para acercar</p>
+      <model-viewer id="mv" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" interaction-prompt="none" field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" shadow-intensity="1" shadow-softness="0.8" exposure="1" tone-mapping="neutral" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" alt="Platillo en 3D">
+        <button slot="ar-button" hidden></button>
+      </model-viewer>
+      <div class="bar">
+        <button class="btn" id="b3d">Ver en 3D</button>
+        <button class="btn main" id="bar" hidden>Ver en mi mesa</button>
+      </div>
+    </div>
+    <div class="info">
+      <div class="kind" id="kind"></div>
+      <h2 id="name">Cargando la carta…</h2>
+      <div class="price" id="price"></div>
+      <p id="desc"></p>
+      <p class="place" id="place"></p>
+      <div class="qrbox" id="qrbox">
+        <img id="qrimg" alt="Código QR de este platillo">
+        <div><b>Escanéalo con tu celular</b><span id="qrtxt">Se abre este platillo en 3D y lo puedes poner en tu mesa con la cámara.</span></div>
+      </div>
+      <p class="tip mobile-only" id="tipm">Toca «Ver en 3D» y luego «Ver en mi mesa». Apunta la cámara a la mesa y mueve el celular despacio hasta que aparezca el platillo.</p>
+    </div>
+  </div>
+
+  <h3 class="sec lst">La carta</h3>
+  <div class="list" id="list"></div>
+</div>
+
+<section id="como"><div class="wrap">
+  <h3 class="sec">Así funciona en tu restaurante</h3>
+  <div class="steps">
+    <div class="step"><em>Paso 1</em><h4>Fotos de tus platillos</h4><p>Fotografiamos cada platillo emplatado, con la vista y el ambiente de tu restaurante.</p></div>
+    <div class="step"><em>Paso 2</em><h4>Cada platillo en 3D</h4><p>Lo convertimos en un modelo 3D de tamaño real, listo para tu carta y tu web.</p></div>
+    <div class="step"><em>Paso 3</em><h4>QR en cada mesa</h4><p>El cliente escanea, ve el platillo servido en su mesa y pide con más confianza.</p></div>
+  </div>
+</div></section>
+
+<section id="qr"><div class="wrap">
+  <h3 class="sec">QR para las mesas</h3>
+  <p style="color:var(--soft);margin:-6px 0 18px">Imprime esta parte de la página para poner los códigos en las mesas.</p>
+  <div class="qrs">
+    <div class="card"><img src="qr/qr-carta.svg" alt="QR de la carta completa"><b>Carta completa</b><span>Escanea y elige tu platillo</span></div>
+    <div class="card"><img src="qr/qr-huachinango.svg" alt="QR del huachinango"><b>Huachinango a la veracruzana</b><span>Míralo en tu mesa</span></div>
+    <div class="card"><img src="qr/qr-ceviche.svg" alt="QR del ceviche"><b>Ceviche de la casa</b><span>Míralo en tu mesa</span></div>
+    <div class="card"><img src="qr/qr-cafe.svg" alt="QR del café de olla"><b>Café de olla</b><span>Míralo en tu mesa</span></div>
+  </div>
+  <p style="margin-top:18px"><button class="btn" id="print">Imprimir los QR</button></p>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Demo de Ávila Soluciones Digitales.</b> Cartas en 3D y realidad aumentada, páginas web y CRM para restaurantes. <a href="/">Conoce más</a>.</p>
+  <p>Restaurante, platillos y precios de muestra. Las fotos son ilustraciones; en tu restaurante usamos tus platillos reales.</p>
+</div></footer>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+{
+  const M = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H8f8HBmXuTZ2jf0LcIDI8wWrUQ/';
+  const dishes = [
+    {id:'huachinango', k:'Del mar', n:'Huachinango a la veracruzana', p:'$420', img:'fotos/huachinango.jpg', place:'Terraza frente al mar, con el faro al fondo.', d:'Huachinango entero en salsa de jitomate con aceitunas, alcaparras, chiles güeros y laurel. Para compartir.', f:M+'6002b93e-532d-436c-842c-f614f95f72ea.glb', az:'20deg'},
+    {id:'ceviche', k:'Entradas', n:'Ceviche de la casa', p:'$265', img:'fotos/ceviche.jpg', place:'Servido en copa, en la terraza de la playa.', d:'Pescado blanco y camarón curados en limón, aguacate, cebolla morada, cilantro y chile. Con chips de plátano macho.', f:M+'b7255f8e-156e-4e89-979c-d7b4c012d4bc.glb', az:'0deg'},
+    {id:'cafe', k:'Café', n:'Café de olla', p:'$75', img:'fotos/cafe.jpg', place:'Café de altura de Coatepec, con vista a los cafetales.', d:'Café de olla con canela y piloncillo, servido en jarrito de barro.', f:M+'9326e695-cd3a-4f4e-aeaf-0f0d62d98a75.glb', az:'30deg'},
+    {id:'postre', k:'Postres', n:'Flan de vainilla de Papantla', p:'$145', img:'fotos/postre.jpg', place:'De noche, con el malecón iluminado y luz de velas.', d:'Flan cremoso con caramelo, frutos rojos, menta y un toque de oro comestible.', f:''}
+  ];
+  const $ = id => document.getElementById(id);
+  const mv = $('mv'), stage = $('stage'), list = $('list'), b3d = $('b3d'), bar = $('bar');
+  list.innerHTML = dishes.map((x,i)=>`<button class="dish" data-i="${i}" aria-pressed="false"><img src="${x.img}" alt="" loading="lazy">${x.f?'<em>3D</em>':''}<div><b>${x.n}</b><span>${x.p} · ${x.k}</span></div></button>`).join('');
+  let cur = 0, on3d = false;
+  const set3d = v => {
+    const x = dishes[cur];
+    on3d = v && !!x.f;
+    stage.classList.toggle('is3d', on3d);
+    b3d.textContent = on3d ? 'Ver foto' : (x.f ? 'Ver en 3D' : 'Foto del platillo');
+    b3d.disabled = !x.f;
+    bar.hidden = !(on3d && mv.loaded && mv.canActivateAR);
+  };
+  const show = (i, open3d) => {
+    cur = i;
+    const x = dishes[i];
+    $('photo').src = x.img;
+    $('photo').alt = x.n + '. ' + x.place;
+    $('kind').textContent = x.k;
+    $('name').textContent = x.n;
+    $('price').textContent = x.p;
+    $('desc').textContent = x.d;
+    $('place').textContent = x.place;
+    $('qrbox').style.visibility = x.f ? 'visible' : 'hidden';
+    if (x.f) { $('qrimg').src = 'qr/qr-' + x.id + '.svg'; mv.src = x.f; mv.alt = x.n + ' en 3D'; }
+    list.querySelectorAll('.dish').forEach((b,j)=>b.setAttribute('aria-pressed', String(i===j)));
+    set3d(!!open3d);
+    try { history.replaceState(null,'','#'+x.id); } catch(e) {}
+  };
+  list.addEventListener('click', e => { const b = e.target.closest('.dish'); if (b) { show(+b.dataset.i, true); stage.scrollIntoView({behavior:'smooth', block:'center'}); } });
+  b3d.addEventListener('click', () => set3d(!on3d));
+  bar.addEventListener('click', () => { try { mv.activateAR(); } catch(e) {} });
+  $('print').addEventListener('click', () => { try { window.print(); } catch(e) {} });
+  const frame = () => {
+    if (!mv.loaded) return;
+    const d = mv.getDimensions(), c = mv.getBoundingBoxCenter();
+    const r = 0.5 * Math.hypot(d.x, d.y, d.z);
+    const vf = 30 * Math.PI / 180, asp = mv.clientWidth / Math.max(1, mv.clientHeight);
+    const hf = 2 * Math.atan(Math.tan(vf / 2) * asp);
+    const dist = r / Math.sin(Math.min(vf, hf) / 2) * 1.35;
+    mv.cameraTarget = `${c.x}m ${c.y}m ${c.z}m`;
+    mv.minCameraOrbit = `auto 15deg ${dist * 0.5}m`;
+    mv.maxCameraOrbit = `auto 88deg ${dist * 1.25}m`;
+    mv.cameraOrbit = `${dishes[cur].az || '0deg'} 62deg ${dist}m`;
+    mv.jumpCameraToGoal();
+  };
+  mv.addEventListener('load', () => { frame(); set3d(on3d); });
+  new ResizeObserver(frame).observe(mv);
+  const hi = dishes.findIndex(x => '#'+x.id === location.hash);
+  show(Math.max(0, hi), hi >= 0);
+}
+</script>
+</body>
+</html>
