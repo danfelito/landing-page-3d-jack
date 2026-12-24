@@ -140,6 +140,7 @@ footer b{color:var(--ink);font-weight:600}
     <div class="card"><img src="qr/qr-huachinango.svg" alt="QR del huachinango"><b>Huachinango a la veracruzana</b><span>Míralo en tu mesa</span></div>
     <div class="card"><img src="qr/qr-ceviche.svg" alt="QR del ceviche"><b>Ceviche de la casa</b><span>Míralo en tu mesa</span></div>
     <div class="card"><img src="qr/qr-cafe.svg" alt="QR del café de olla"><b>Café de olla</b><span>Míralo en tu mesa</span></div>
+    <div class="card"><img src="qr/qr-postre.svg" alt="QR del flan"><b>Flan de vainilla de Papantla</b><span>Míralo en tu mesa</span></div>
   </div>
   <p style="margin-top:18px"><button class="btn" id="print">Imprimir los QR</button></p>
 </div></section>
@@ -154,10 +155,10 @@ footer b{color:var(--ink);font-weight:600}
 {
   const M = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H8f8HBmXuTZ2jf0LcIDI8wWrUQ/';
   const dishes = [
-    {id:'huachinango', k:'Del mar', n:'Huachinango a la veracruzana', p:'$420', img:'fotos/huachinango.jpg', place:'Terraza frente al mar, con el faro al fondo.', d:'Huachinango entero en salsa de jitomate con aceitunas, alcaparras, chiles güeros y laurel. Para compartir.', f:M+'6002b93e-532d-436c-842c-f614f95f72ea.glb', az:'20deg', m:0.9, pol:'55deg'},
-    {id:'ceviche', k:'Entradas', n:'Ceviche de la casa', p:'$265', img:'fotos/ceviche.jpg', place:'Servido en copa, en la terraza de la playa.', d:'Pescado blanco y camarón curados en limón, aguacate, cebolla morada, cilantro y chile. Con chips de plátano macho.', f:M+'b7255f8e-156e-4e89-979c-d7b4c012d4bc.glb', az:'0deg'},
+    {id:'huachinango', k:'Del mar', n:'Huachinango a la veracruzana', p:'$420', img:'fotos/huachinango.jpg', place:'Terraza frente al mar, con el faro al fondo.', d:'Huachinango entero en salsa de jitomate con aceitunas, alcaparras, chiles güeros y laurel. Para compartir.', f:M+'4926a7b2-2048-4ff2-a4b7-a897137b8b82.glb', az:'30deg'},
+    {id:'ceviche', k:'Entradas', n:'Ceviche de la casa', p:'$265', img:'fotos/ceviche.jpg', place:'Servido en copa, en la terraza de la playa.', d:'Pescado blanco y camarón curados en limón, aguacate, cebolla morada, cilantro y chile. Con chips de plátano macho.', f:M+'531c346b-d429-4ade-a8f2-ffefd9857098.glb', az:'25deg'},
     {id:'cafe', k:'Café', n:'Café de olla', p:'$75', img:'fotos/cafe.jpg', place:'Café de altura de Coatepec, con vista a los cafetales.', d:'Café de olla con canela y piloncillo, servido en jarrito de barro.', f:M+'9326e695-cd3a-4f4e-aeaf-0f0d62d98a75.glb', az:'30deg'},
-    {id:'postre', k:'Postres', n:'Flan de vainilla de Papantla', p:'$145', img:'fotos/postre.jpg', place:'De noche, con el malecón iluminado y luz de velas.', d:'Flan cremoso con caramelo, frutos rojos, menta y un toque de oro comestible.', f:''}
+    {id:'postre', k:'Postres', n:'Flan de vainilla de Papantla', p:'$145', img:'fotos/postre.jpg', place:'De noche, con el malecón iluminado y luz de velas.', d:'Flan cremoso con caramelo, frutos rojos, menta y un toque de oro comestible.', f:M+'e51fb26a-3d26-44be-8d5a-1adce4fd52ae.glb', az:'30deg'}
   ];
   const $ = id => document.getElementById(id);
   const mv = $('mv'), stage = $('stage'), list = $('list'), b3d = $('b3d'), bar = $('bar');
