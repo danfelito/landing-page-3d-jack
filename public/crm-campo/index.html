@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terrafina Agroinsumos · CRM de campo de muestra</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Así se ve un CRM de campo para distribuidores de agroinsumos: dónde anda cada vendedor, visitas con foto, productores, rutas, pedidos y cartera. Empresa y datos de muestra.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Ávila Soluciones Digitales">
+<meta property="og:title" content="CRM de campo para distribuidores de agroinsumos: muestra">
+<meta property="og:description" content="Vendedores en el mapa, visitas con foto, productores, rutas, pedidos y cartera, en una sola herramienta.">
+<meta property="og:url" content="https://landing-page-3d-daniel.onrender.com/crm-campo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f3,#0c1a12);--card:light-dark(#ffffff,#13261a);--ink:light-dark(#13261a,#e8f1e6);--mute:light-dark(#566b5c,#9db3a2);
+--green:#0f5a32;--deep:light-dark(#0b3f24,#08301b);--lime:#9bd33c;--earth:light-dark(#8a5a2b,#c89660);--line:light-dark(#dfe7dc,#22392a);
+--red:light-dark(#c2410c,#fb923c);--soft:light-dark(#eaf3e2,#1a3322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,Inter,sans-serif;margin:0;line-height:1.08}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:14px max(4vw,16px) 0}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-family:Barlow;font-size:22px;letter-spacing:.2px}
+.brand small{display:block;color:#b9dca6;font-size:13px}
+.who{font-size:14px;color:#cfe5c4}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+nav a{flex:none;color:#d7ebcc;text-decoration:none;padding:12px 14px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{padding:22px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--mute);margin:0 0 14px}
+section{display:none}section.on{display:block}
+.grid{display:grid;gap:16px}
+.k4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .n{font-family:Barlow;font-size:34px;font-weight:700;line-height:1.1}
+.kpi .l{color:var(--mute);font-size:14px}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--green)}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+h3{font-size:19px;margin-bottom:10px}
+.sub{color:var(--mute);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--green);font-weight:600}
+:root[data-theme=dark] .tag{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:var(--lime)}}
+.tag.warn{background:light-dark(#fde7d9,#3a2112);color:var(--red)}
+.btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:11px 16px;min-height:44px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.map{width:100%;height:auto;display:block;border-radius:12px}
+.vlist div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.phone{max-width:380px;margin:0 auto;background:#0b1a10;border-radius:38px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.screen{background:var(--card);border-radius:28px;overflow:hidden}
+.pbar{background:var(--deep);color:#fff;padding:16px 18px 14px}
+.pbody{padding:6px 16px 18px}
+.photo{border:2px dashed var(--line);border-radius:12px;min-height:120px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;overflow:hidden;position:relative}
+.photo img{width:100%;height:160px;object-fit:cover;display:block}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.gps{font-size:14px;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:10px}
+.week{display:grid;grid-template-columns:120px repeat(5,minmax(0,1fr));gap:6px;font-size:14px}
+.week .h{color:var(--mute);font-size:13px;padding:4px}
+.week .c{background:var(--soft);border-radius:8px;padding:6px 8px;min-height:54px}
+.week .c b{display:block;font-size:13px}
+.week .c span{color:var(--mute);font-size:13px}
+.week .n{font-weight:600;padding:6px 4px}
+@media(max-width:700px){.week{grid-template-columns:repeat(5,minmax(110px,1fr))}.week .n{grid-column:1/-1;background:var(--deep);color:#fff;border-radius:8px}.week .h0{display:none}.wrapw{overflow-x:auto}}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.prod small{color:var(--mute);display:block;font-size:13px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px}
+.qty output{width:28px;text-align:center;font-weight:600}
+.tot{font-family:Barlow;font-size:30px;font-weight:700}
+.aging .r{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.aging .r i{display:block;height:22px;border-radius:6px}
+.ficha{display:none}.ficha.on{display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.facts div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;display:none;max-width:90vw}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.aging .r{grid-template-columns:90px minmax(0,1fr) 90px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .6s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#9bd33c"/><path d="M20 31c0-9 3-15 11-19-1 9-5 15-11 19z" fill="#0b3f24"/><path d="M20 31c0-7-3-12-10-15 1 8 4 12 10 15z" fill="#0f5a32"/><path d="M20 9c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#fff"/></svg>
+   <div><b>Terrafina Agroinsumos</b><small>CRM de campo</small></div>
+  </div>
+  <div class="who">Gerente comercial · Zona Golfo</div>
+ </div>
+ <nav id="nav">
+  <a href="#tablero">Tablero</a><a href="#productores">Productores</a><a href="#visita">Visita</a><a href="#rutas">Rutas</a><a href="#pedidos">Pedidos</a><a href="#cartera">Cartera</a>
+ </nav>
+</header>
+<main>
+<p class="note">Empresa, personas, productos y cifras de ejemplo. Montos en pesos mexicanos (MXN).</p>
+
+<section id="tablero">
+ <h2>Diciembre va al 78% de la meta</h2>
+ <p class="sub">Quedan 4 días hábiles. Con el ritmo de esta semana se cierra en 91%.</p>
+ <div class="grid k4" id="kpis"></div>
+ <div class="grid two" style="margin-top:16px">
+  <div class="card">
+   <h3>Dónde anda cada vendedor hoy</h3>
+   <svg class="map" id="map" viewBox="0 0 600 380" role="img" aria-label="Esquema de zonas con la posición de cada vendedor"></svg>
+  </div>
+  <div class="card">
+   <h3>Visitas de hoy</h3>
+   <div class="vlist" id="vlist"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Avance por vendedor</h3>
+  <div id="avance"></div>
+ </div>
+</section>
+
+<section id="productores">
+ <h2>Productores</h2>
+ <p class="sub">La cartera de cada vendedor, con cultivo, superficie y etapa del ciclo.</p>
+ <div class="row" style="margin-bottom:12px">
+  <div style="flex:1 1 220px"><input id="q" placeholder="Buscar productor, cultivo o municipio" aria-label="Buscar"></div>
+  <div style="flex:0 1 200px"><select id="fc" aria-label="Filtrar cultivo"><option value="">Todos los cultivos</option></select></div>
+ </div>
+ <div class="card ficha" id="ficha"></div>
+ <div class="card"><table class="stack"><thead><tr><th>Productor</th><th>Cultivo</th><th>Hectáreas</th><th>Etapa</th><th>Última visita</th><th>Vendedor</th></tr></thead><tbody id="ptab"></tbody></table></div>
+</section>
+
+<section id="visita">
+ <div class="grid two">
+  <div>
+   <h2>Así registra la visita el vendedor</h2>
+   <p class="sub">Desde el celular, en el predio. La foto, la ubicación y la hora quedan guardadas, y el gerente la ve al momento en el tablero.</p>
+   <div class="card"><h3>Visitas registradas en esta demo</h3><div class="vlist" id="reg"></div></div>
+  </div>
+  <div class="phone"><div class="screen">
+   <div class="pbar"><b>Nueva visita</b><div style="font-size:13px;color:#cfe5c4">Ing. Rubén Salas · hoy</div></div>
+   <form class="pbody" id="fv">
+    <label for="vp">Productor</label><select id="vp"></select>
+    <label for="vm">Motivo</label>
+    <select id="vm"><option>Visita técnica</option><option>Seguimiento de aplicación</option><option>Toma de pedido</option><option>Cobranza</option><option>Prospecto nuevo</option></select>
+    <label>Foto del cultivo</label>
+    <div class="photo" id="ph"><span>Toca para tomar o subir una foto</span><input type="file" id="vf" accept="image/*" aria-label="Foto del cultivo"></div>
+    <div class="gps">Ubicación: 20.0581, -97.0560 · precisión 8 m (ejemplo)</div>
+    <label for="vn">Lo que vio y recomendó</label>
+    <textarea id="vn" rows="3">Primeros síntomas de antracnosis en brotes. Recomendé Cobrex 50 WP a 2 kg/ha y revisar en 10 días.</textarea>
+    <label for="vs">Próximo paso</label>
+    <input id="vs" value="Regresar el 8 de enero y levantar pedido">
+    <div class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar visita</button></div>
+   </form>
+  </div></div>
+ </div>
+</section>
+
+<section id="rutas">
+ <h2>Rutas de la semana</h2>
+ <p class="sub">Cada vendedor sabe a quién ver cada día. El gerente compara lo planeado contra lo visitado.</p>
+ <div class="card wrapw"><div class="week" id="week"></div></div>
+</section>
+
+<section id="pedidos">
+ <div class="grid two">
+  <div>
+   <h2>Pedido y cotización</h2>
+   <p class="sub">El vendedor arma el pedido frente al productor y le manda la cotización en ese momento.</p>
+   <div class="card">
+    <label for="op" style="margin-top:0">Productor</label><select id="op"></select>
+    <div id="cat" style="margin-top:8px"></div>
+   </div>
+  </div>
+  <div class="card" style="align-self:start">
+   <h3>Cotización</h3>
+   <div id="cot"></div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="mk" type="button">Generar cotización</button><button class="btn ghost" id="cl" type="button">Limpiar</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="cartera">
+ <h2>Cartera: $412,300 MXN por cobrar</h2>
+ <p class="sub">$96,800 MXN tienen más de 60 días. Cada vendedor ve qué cobrar en su ruta.</p>
+ <div class="card aging" id="aging"></div>
+ <div class="card" style="margin-top:16px"><table class="stack"><thead><tr><th>Productor</th><th>Saldo</th><th>Días</th><th>Vendedor</th><th>Estado</th></tr></thead><tbody id="ctab"></tbody></table></div>
+</section>
+</main>
+<footer style="background:var(--deep);color:#fff;padding:22px max(4vw,16px);text-align:center">
+ <p style="margin:0 0 10px">¿Quieres este CRM con tu marca, tus vendedores y tus productos?</p>
+ <a class="btn" style="display:inline-block;text-decoration:none;background:#9bd33c;color:#0b3f24" href="https://wa.me/522294648962?text=Hola%20Daniel%2C%20vi%20la%20muestra%20del%20CRM%20de%20campo%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n">Escríbenos por WhatsApp: 229 464 8962</a>
+ <p style="margin:12px 0 0;font-size:13px;color:#cfe5c4">Ávila Soluciones Digitales</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mx=n=>'$'+Math.round(n).toLocaleString('es-MX')+' MXN';
+const V=[
+ {id:'rs',n:'Ing. Rubén Salas',z:'Martínez de la Torre',c:'#0f5a32',x:170,y:110,vis:6,plan:7,venta:186400,meta:220000},
+ {id:'lm',n:'Ing. Laura Méndez',z:'Tierra Blanca',c:'#8a5a2b',x:380,y:250,vis:5,plan:6,venta:152900,meta:180000},
+ {id:'jc',n:'Ing. Jorge Cruz',z:'Isla',c:'#2f7d4f',x:470,y:320,vis:4,plan:6,venta:118300,meta:170000},
+ {id:'ap',n:'Ing. Ana Pérez',z:'Córdoba',c:'#b07a3b',x:250,y:240,vis:7,plan:7,venta:201700,meta:200000},
+ {id:'mt',n:'Ing. Mario Torres',z:'Tehuacán',c:'#4d8a2a',x:90,y:300,vis:3,plan:5,venta:96500,meta:150000}
+];
+const vn=id=>V.find(v=>v.id===id).n;
+const P=[
+ {n:'Rancho El Encino',m:'Martínez de la Torre',cu:'Limón persa',ha:42,et:'Floración',u:'18 dic',v:'rs',pr:'Cobrex 50 WP, Foliar K-Fruto'},
+ {n:'Hnos. Landa',m:'Misantla',cu:'Limón persa',ha:28,et:'Amarre de fruto',u:'15 dic',v:'rs',pr:'Trichoverde WP'},
+ {n:'Finca La Palma',m:'Tlapacoyan',cu:'Plátano',ha:60,et:'Producción',u:'11 dic',v:'rs',pr:'Bacilfol SC, Mancoverde 80 WP'},
+ {n:'Ingenio ejidal San Pedro',m:'Tierra Blanca',cu:'Caña',ha:140,et:'Zafra',u:'17 dic',v:'lm',pr:'Raizal Enraizador'},
+ {n:'Agrícola Los Mangos',m:'Cosamaloapan',cu:'Caña',ha:85,et:'Retoño',u:'9 dic',v:'lm',pr:'Foliar K-Fruto'},
+ {n:'Piñas del Papaloapan',m:'Isla',cu:'Piña',ha:55,et:'Inducción floral',u:'16 dic',v:'jc',pr:'Bacilfol SC'},
+ {n:'Don Efrén Sosa',m:'Juan Rodríguez Clara',cu:'Piña',ha:18,et:'Desarrollo',u:'2 dic',v:'jc',pr:'Trichoverde WP'},
+ {n:'Cafetal Las Nubes',m:'Huatusco',cu:'Café',ha:24,et:'Cosecha',u:'19 dic',v:'ap',pr:'Cobrex 50 WP'},
+ {n:'Grupo Agrícola Fortín',m:'Córdoba',cu:'Café',ha:70,et:'Cosecha',u:'14 dic',v:'ap',pr:'Mancoverde 80 WP'},
+ {n:'Invernaderos Valle Seco',m:'Tehuacán',cu:'Jitomate',ha:12,et:'Trasplante',u:'10 dic',v:'mt',pr:'Raizal Enraizador, Bacilfol SC'},
+ {n:'Hortalizas San Gabriel',m:'Tecamachalco',cu:'Chile',ha:20,et:'Floración',u:'5 dic',v:'mt',pr:'Trichoverde WP'}
+];
+const C=[
+ {n:'Cobrex 50 WP',t:'Fungicida cúprico · bolsa 1 kg',p:285},
+ {n:'Mancoverde 80 WP',t:'Fungicida de contacto · bolsa 1 kg',p:198},
+ {n:'Trichoverde WP',t:'Biológico, Trichoderma · 500 g',p:420},
+ {n:'Bacilfol SC',t:'Biológico, Bacillus · 1 L',p:390},
+ {n:'Foliar K-Fruto 0-0-40',t:'Nutrición foliar · 1 kg',p:165},
+ {n:'Raizal Enraizador',t:'Bioestimulante · 1 L',p:310}
+];
+const K=[
+ {n:'Cobro por vencer',d:'0 a 30 días',a:214900,c:'var(--green)'},
+ {n:'Atención',d:'31 a 60 días',a:100600,c:'var(--earth)'},
+ {n:'Vencida',d:'más de 60 días',a:96800,c:'var(--red)'}
+];
+const CT=[
+ {n:'Ingenio ejidal San Pedro',s:128400,d:22,v:'lm'},
+ {n:'Grupo Agrícola Fortín',s:86500,d:41,v:'ap'},
+ {n:'Finca La Palma',s:54200,d:18,v:'rs'},
+ {n:'Don Efrén Sosa',s:38900,d:74,v:'jc'},
+ {n:'Hortalizas San Gabriel',s:31600,d:92,v:'mt'},
+ {n:'Agrícola Los Mangos',s:26300,d:67,v:'lm'},
+ {n:'Hnos. Landa',s:14100,d:52,v:'rs'},
+ {n:'Cafetal Las Nubes',s:32300,d:12,v:'ap'}
+];
+const S={reg:[],q:{},prod:0,photo:''};
+
+const tot=V.reduce((a,v)=>a+v.venta,0),meta=V.reduce((a,v)=>a+v.meta,0);
+$('kpis').innerHTML=[
+ {n:mx(tot),l:'Vendido en diciembre',b:tot/meta},
+ {n:V.reduce((a,v)=>a+v.vis,0)+' de '+V.reduce((a,v)=>a+v.plan,0),l:'Visitas de hoy hechas'},
+ {n:P.length+' productores',l:P.reduce((a,p)=>a+p.ha,0)+' hectáreas atendidas'},
+ {n:'$96,800',l:'Cartera con más de 60 días'}
+].map(k=>`<div class="card kpi"><div class="n">${k.n}</div><div class="l">${k.l}</div>${k.b?`<div class="bar"><i style="width:${Math.round(k.b*100)}%"></i></div>`:''}</div>`).join('');
+
+const zones=[
+ {n:'Martínez de la Torre',d:'M60 40 L300 30 L320 160 L120 180 Z',x:150,y:62},
+ {n:'Córdoba',d:'M120 180 L320 160 L330 270 L150 290 Z',x:180,y:205},
+ {n:'Tierra Blanca',d:'M320 160 L560 150 L560 270 L330 270 Z',x:390,y:185},
+ {n:'Tehuacán',d:'M20 230 L150 290 L160 370 L20 370 Z',x:30,y:350},
+ {n:'Isla',d:'M330 270 L560 270 L580 370 L340 370 Z',x:400,y:355}
+];
+$('map').innerHTML=`<rect width="600" height="380" fill="var(--soft)"/>`+zones.map((z,i)=>`<path d="${z.d}" fill="${i%2?'var(--card)':'var(--bg)'}" stroke="var(--line)" stroke-width="2"/><text x="${z.x}" y="${z.y}" font-size="14" fill="var(--mute)" font-family="Inter">${z.n}</text>`).join('')+
+ V.map(v=>`<g><circle cx="${v.x}" cy="${v.y}" r="16" fill="${v.c}" opacity=".25"/><circle cx="${v.x}" cy="${v.y}" r="8" fill="${v.c}" stroke="#fff" stroke-width="2"/><text x="${v.x+14}" y="${v.y+5}" font-size="14" font-weight="600" fill="var(--ink)" font-family="Inter">${v.n.replace('Ing. ','').split(' ')[0]}</text></g>`).join('');
+
+function visHoy(){
+ const base=[
+  {h:'8:40',p:'Rancho El Encino',v:'rs',m:'Visita técnica'},
+  {h:'9:15',p:'Cafetal Las Nubes',v:'ap',m:'Toma de pedido'},
+  {h:'10:05',p:'Ingenio ejidal San Pedro',v:'lm',m:'Cobranza'},
+  {h:'11:30',p:'Piñas del Papaloapan',v:'jc',m:'Seguimiento de aplicación'},
+  {h:'12:10',p:'Invernaderos Valle Seco',v:'mt',m:'Prospecto nuevo'}
+ ];
+ return S.reg.concat(base);
+}
+function drawVis(){
+ const list=visHoy();
+ $('vlist').innerHTML=list.slice(0,7).map(x=>`<div><span><span class="dot" style="background:${V.find(v=>v.id===x.v).c}"></span>${esc(x.p)}<br><small style="color:var(--mute)">${esc(vn(x.v))} · ${esc(x.m)}</small></span><b>${esc(x.h)}</b></div>`).join('');
+ $('reg').innerHTML=S.reg.length?S.reg.map(x=>`<div><span>${esc(x.p)}<br><small style="color:var(--mute)">${esc(x.m)} · ${esc(x.s)}</small></span><b>${esc(x.h)}</b></div>`).join(''):'<p class="sub" style="margin:0">Llena el formulario del celular y toca Guardar visita. Aparece aquí y en el tablero.</p>';
+}
+$('avance').innerHTML=V.map(v=>{const p=v.venta/v.meta;return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span><span class="dot" style="background:${v.c}"></span>${v.n} · ${v.z}</span><b>${Math.round(p*100)}%</b></div><div class="bar"><i style="width:${Math.min(100,Math.round(p*100))}%;background:${p>=1?'var(--lime)':v.c}"></i></div><small style="color:var(--mute)">${mx(v.venta)} de ${mx(v.meta)}</small></div>`}).join('');
+
+[...new Set(P.map(p=>p.cu))].forEach(c=>$('fc').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+function drawP(){
+ const q=$('q').value.toLowerCase(),f=$('fc').value;
+ const rows=P.map((p,i)=>({p,i})).filter(({p})=>(!f||p.cu===f)&&(!q||(p.n+p.cu+p.m).toLowerCase().includes(q)));
+ $('ptab').innerHTML=rows.map(({p,i})=>`<tr class="click" data-i="${i}" tabindex="0"><td><b>${esc(p.n)}</b><br><small style="color:var(--mute)">${esc(p.m)}</small></td><td>${esc(p.cu)}</td><td>${p.ha} ha</td><td><span class="tag">${esc(p.et)}</span></td><td>${esc(p.u)}</td><td>${esc(vn(p.v))}</td></tr>`).join('')||'<tr><td colspan="6">Ningún productor con esa búsqueda.</td></tr>';
+}
+function ficha(i){
+ const p=P[i],f=$('ficha');
+ f.classList.add('on');
+ f.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(p.n)}</h3><button class="btn ghost" id="fx" type="button">Cerrar</button></div>
+ <div class="facts"><div><small>Cultivo</small>${esc(p.cu)}</div><div><small>Superficie</small>${p.ha} ha</div><div><small>Etapa</small>${esc(p.et)}</div><div><small>Municipio</small>${esc(p.m)}</div><div><small>Última visita</small>${esc(p.u)}</div><div><small>Vendedor</small>${esc(vn(p.v))}</div></div>
+ <p style="margin:6px 0"><b>Productos que usa:</b> ${esc(p.pr)}</p>
+ <p style="margin:6px 0"><b>Próxima aplicación sugerida:</b> fungicida preventivo antes de lluvias, según la etapa.</p>
+ <div class="row" style="margin-top:10px"><a class="btn" href="#visita" data-v="${i}">Registrar visita</a><a class="btn ghost" href="#pedidos" data-o="${i}">Levantar pedido</a></div>`;
+ f.scrollIntoView({block:'nearest'});
+}
+$('ptab').addEventListener('click',e=>{const r=e.target.closest('tr[data-i]');if(r)ficha(+r.dataset.i)});
+$('ptab').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-i]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ficha(+r.dataset.i)}});
+$('ficha').addEventListener('click',e=>{
+ if(e.target.id==='fx')$('ficha').classList.remove('on');
+ if(e.target.dataset.v)$('vp').value=e.target.dataset.v;
+ if(e.target.dataset.o){$('op').value=e.target.dataset.o;S.prod=+e.target.dataset.o;drawCot()}
+});
+$('q').addEventListener('input',drawP);$('fc').addEventListener('change',drawP);
+
+const opts=P.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
+$('vp').innerHTML=opts;$('op').innerHTML=opts;
+$('vf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('ph').querySelector('span')?.remove();let im=$('ph').querySelector('img');if(!im){im=document.createElement('img');$('ph').prepend(im)}im.src=r.result;im.alt='Foto del cultivo';};r.readAsDataURL(f)});
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2600)}
+$('fv').addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new Date(),h=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+ S.reg.unshift({p:P[+$('vp').value].n,m:$('vm').value,s:$('vs').value,h,v:'rs'});
+ drawVis();snap();toast('Visita guardada. El gerente ya la ve en el tablero.');
+});
+
+const days=['Lunes','Martes','Miércoles','Jueves','Viernes'];
+const R={rs:[['Rancho El Encino','Técnica'],['Hnos. Landa','Pedido'],['Finca La Palma','Cobranza'],['Rancho El Encino','Seguimiento'],['Oficina','Reporte']],
+ lm:[['Ingenio ejidal San Pedro','Cobranza'],['Agrícola Los Mangos','Técnica'],['Prospecto Cosamaloapan','Nuevo'],['Ingenio ejidal San Pedro','Pedido'],['Agrícola Los Mangos','Seguimiento']],
+ jc:[['Piñas del Papaloapan','Técnica'],['Don Efrén Sosa','Cobranza'],['Piñas del Papaloapan','Pedido'],['Prospecto Isla','Nuevo'],['Don Efrén Sosa','Seguimiento']],
+ ap:[['Cafetal Las Nubes','Pedido'],['Grupo Agrícola Fortín','Cobranza'],['Cafetal Las Nubes','Técnica'],['Grupo Agrícola Fortín','Pedido'],['Oficina','Reporte']],
+ mt:[['Invernaderos Valle Seco','Técnica'],['Hortalizas San Gabriel','Cobranza'],['Prospecto Tehuacán','Nuevo'],['Invernaderos Valle Seco','Pedido'],['Hortalizas San Gabriel','Seguimiento']]};
+$('week').innerHTML='<div class="h h0"></div>'+days.map(d=>`<div class="h h0">${d}</div>`).join('')+
+ V.map(v=>`<div class="n"><span class="dot" style="background:${v.c}"></span>${v.n.replace('Ing. ','')}</div>`+R[v.id].map((c,i)=>`<div class="c"><span class="dm" style="display:none">${days[i]}</span><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')).join('');
+if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.dm').forEach(e=>e.style.display='block');
+
+function drawCat(){
+ $('cat').innerHTML=C.map((c,i)=>`<div class="prod"><div><b>${esc(c.n)}</b><small>${esc(c.t)} · ${mx(c.p)}</small></div><div class="qty"><button type="button" data-d="-1" data-i="${i}" aria-label="Quitar">−</button><output>${S.q[i]||0}</output><button type="button" data-d="1" data-i="${i}" aria-label="Agregar">+</button></div></div>`).join('');
+}
+function drawCot(){
+ const it=C.map((c,i)=>({c,q:S.q[i]||0})).filter(x=>x.q);
+ const sub=it.reduce((a,x)=>a+x.q*x.c.p,0),iva=sub*0.16;
+ $('cot').innerHTML=`<p style="margin:0 0 8px"><b>${esc(P[S.prod].n)}</b><br><small style="color:var(--mute)">${esc(P[S.prod].cu)} · ${P[S.prod].ha} ha</small></p>`+
+ (it.length?`<table><tbody>${it.map(x=>`<tr><td>${x.q} × ${esc(x.c.n)}</td><td style="text-align:right">${mx(x.q*x.c.p)}</td></tr>`).join('')}<tr><td>IVA 16%</td><td style="text-align:right">${mx(iva)}</td></tr></tbody></table><div class="tot" style="margin-top:8px">${mx(sub+iva)}</div>`:'<p class="sub" style="margin:0">Agrega productos con el botón +.</p>');
+}
+$('cat').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;S.q[i]=Math.max(0,(S.q[i]||0)+(+b.dataset.d));drawCat();drawCot();snap()});
+$('op').addEventListener('change',e=>{S.prod=+e.target.value;drawCot();snap()});
+$('mk').addEventListener('click',()=>{if(!Object.values(S.q).some(Boolean)){toast('Agrega al menos un producto.');return}toast('Cotización lista para mandar por WhatsApp o correo al productor.')});
+$('cl').addEventListener('click',()=>{S.q={};drawCat();drawCot();snap()});
+
+const kt=K.reduce((a,k)=>a+k.a,0);
+$('aging').innerHTML='<h3>Antigüedad de saldos</h3>'+K.map(k=>`<div class="r"><span><b>${k.n}</b><br><small style="color:var(--mute)">${k.d}</small></span><i style="width:${Math.round(k.a/kt*100)}%;background:${k.c}"></i><b style="text-align:right">${mx(k.a).replace(' MXN','')}</b></div>`).join('');
+$('ctab').innerHTML=CT.sort((a,b)=>b.d-a.d).map(c=>`<tr><td><b>${esc(c.n)}</b></td><td>${mx(c.s)}</td><td>${c.d}</td><td>${esc(vn(c.v))}</td><td><span class="tag ${c.d>60?'warn':''}">${c.d>60?'Vencida':c.d>30?'Recordar':'Al corriente'}</span></td></tr>`).join('');
+
+function show(){
+ const ids=['tablero','productores','visita','rutas','pedidos','cartera'];
+ const h=location.hash.slice(1),cur=ids.includes(h)?h:'tablero';
+ ids.forEach(i=>$(i).classList.toggle('on',i===cur));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+function snap(){window.claude?.hot?.snapshot?.(()=>({reg:S.reg,q:S.q,prod:S.prod}))}
+function start(d){
+ if(d&&d.reg)S.reg=d.reg;if(d&&d.q)S.q=d.q;if(d&&typeof d.prod==='number')S.prod=d.prod;
+ $('op').value=S.prod;drawP();drawVis();drawCat();drawCot();show();snap();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
