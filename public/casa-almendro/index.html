@@ -164,4 +164,5 @@ const D=[],o=new Date;for(let i=1;D.length<4;i++){const d=new Date(o.getFullYear
 const Hs=['10:00 AM','12:00 PM','4:00 PM','6:00 PM'],S={dias:D[0],horas:Hs[1]},say=()=>{$('msg').textContent=`Hola, vi la Casa Almendro desde el letrero y ya la recorrí en mi celular. ¿Puedo visitarla el ${S.dias} a las ${S.horas}?`};
 for(const[id,a]of[['dias',D],['horas',Hs]])a.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=id==='dias'?short(v):v;if(id==='dias')b.setAttribute('aria-label',v);b.setAttribute('aria-pressed',v===S[id]);b.onclick=()=>{S[id]=v;for(const z of $(id).children)z.setAttribute('aria-pressed',z===b);say()};$(id).append(b)});say();size();
 }
-</script></body></html>
+</script><script src="https://avila-control-comercial.danfelavicas.workers.dev/avila-track.js" defer></script>
+</body></html>
