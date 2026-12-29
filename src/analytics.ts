@@ -74,6 +74,11 @@ function initializeTag() {
     tag.id = 'daniel-google-analytics';
     tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
     document.head.appendChild(tag);
+    // Conteo sin cookies para Ávila Control comercial: solo si aceptaron la medición.
+    const visits = document.createElement('script');
+    visits.async = true;
+    visits.src = 'https://avila-control-comercial.danfelavicas.workers.dev/avila-track.js';
+    document.head.appendChild(visits);
   } else {
     analyticsWindow.gtag?.('consent', 'update', { ...adsDenied, analytics_storage: 'granted' });
   }
